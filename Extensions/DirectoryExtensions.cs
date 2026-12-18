@@ -7,7 +7,7 @@ namespace Rename.AddonModules.Extensions
 			desktop = 0,
 			programs = 2,
 			myDocuments = 5, // aka Personal
-			favorites = 6,
+			favourites = 6,
 			startup = 7,
 			recent = 8,
 			sendTo = 9,
@@ -47,7 +47,7 @@ namespace Rename.AddonModules.Extensions
 			commonPictures = 54,
 			commonVideos = 55,
 			resources = 56,
-			localizedResources = 57,
+			localisedResources = 57,
 			commonOemLinks = 58,
 			cdBurning = 59
 		}

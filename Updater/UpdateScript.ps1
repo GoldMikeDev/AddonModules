@@ -130,7 +130,7 @@ if ($latest)
 else
 {
     Write-Host " ❌ No nupkg found in $pkgDir"
-    if ($ownerPID -eq $PID) { Read-Host "🚪 Press Enter to exit" }
+    if ($ownerPID -eq $PID) { Read-Host " 🚪 Press Enter to exit" }
     exit 1
 }
 Write-Host " ⚙️ Updating $toolID..."

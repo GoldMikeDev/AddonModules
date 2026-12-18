@@ -53,7 +53,7 @@ namespace Rename.AddonModules
 			}
 			catch (Exception ex) { Console.WriteLine($"❌ failed to execute '{exe} {args}': {ex.Message}"); return (-1, string.Empty, ex.Message); }
 		}
-		 static string ExitMessage(long code)
+		static string ExitMessage(long code)
 		{
 			return code switch
 			{

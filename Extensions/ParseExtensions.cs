@@ -24,12 +24,13 @@
 				"ushort" => "System.UInt16",
 				_ => throw new ParseException($"Unsupported type: {type}"),
 			};
-			var t = Type.GetType(type) ?? throw new ParseException($"Type not found: {type}");
-			if (data.GetType() == t) { output = data; return output; }
-			var tryParse = t.GetMethod("TryParse", [typeof(string), t.MakeByRefType()]) ?? throw new ParseException($"Method not found: TryParse");
+			var typeType = Type.GetType(type) ?? throw new ParseException($"Type not found: {type}");
+			var dataType = data.GetType();
+			if (dataType == typeType) { output = data; return output; }
+			var tryParse = typeType.GetMethod("TryParse", [dataType, typeType.MakeByRefType()]) ?? throw new ParseException($"Method TryParse not found for type: {type}");
 			var result = tryParse.Invoke(null, input) ?? throw new ParseException($"Failed to parse {type}");
 			var success = (bool)result;
-			output = input[1] ?? throw new ParseException($"Failed to parse {type}");
+			output = input[1];
 			return success ? output : throw new ParseException($"Failed to parse {type}");
 		}
 	}

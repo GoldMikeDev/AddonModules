@@ -2,10 +2,6 @@
 {
 	public sealed class ConsoleSpinner(Lock outputLock, string prefix, int intervalMs = 100, int minSpinnerMs = 0) : IDisposable
 	{
-		readonly Lock outputLock = outputLock;
-		readonly string prefix = prefix;
-		readonly int intervalMs = intervalMs;
-		readonly int minSpinnerMs = minSpinnerMs;
 		readonly Queue<(string Line, bool IsErr)> pending = new();
 		readonly Lock pendingLock = new();
 		Thread? spinnerThread;
